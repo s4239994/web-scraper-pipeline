@@ -154,7 +154,7 @@ st.write("")
 rows = database.fetch_all(conn)
 if rows:
     df = pd.DataFrame(rows)
-    st.dataframe(df, use_container_width=True)
+    st.dataframe(df, width="stretch")
     st.download_button("Download as CSV", df.to_csv(index=False), file_name="scraped_books.csv")
 else:
     st.info("No data yet -- click 'Start Pipeline' to begin.")
